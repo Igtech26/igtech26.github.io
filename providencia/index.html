@@ -61,7 +61,7 @@ main{overflow-y:auto;grid-column:2}section{max-width:1240px;margin:0 auto;paddin
 @media(max-width:1060px){.caja2{grid-template-columns:minmax(0,1fr)}#ticket{position:static}#ircobro:not([hidden]){display:block}}
 </style>
 <section id="v-vender" hidden><h1>Vender</h1>
-<div class="caja2"><div style="display:grid;gap:14px"><input id="q" type="search" placeholder="Buscar prenda o escanear código" aria-label="Buscar prenda o escanear código" autocomplete="off"><div class="prods" id="ve-prods"></div><button class="b p" id="ircobro" data-a="ircobro" hidden></button></div>
+<div class="caja2"><div style="display:grid;gap:14px"><input id="q" type="search" placeholder="Buscar por nombre o código, o escanear" aria-label="Buscar por nombre o código, o escanear" autocomplete="off"><div class="prods" id="ve-prods"></div><button class="b p" id="ircobro" data-a="ircobro" hidden></button></div>
 <div class="pan" id="ticket" style="display:grid;gap:14px"><h2 style="margin:0">Ticket</h2><div id="t-lin"></div>
 <label>Descuento en guaraníes<input id="t-desc" data-m inputmode="numeric" placeholder="0" autocomplete="off"></label>
 <div><p style="font-weight:700;font-size:14px;margin-bottom:6px">Forma de pago</p><div class="seg" id="t-pago"></div></div>
@@ -69,8 +69,8 @@ main{overflow-y:auto;grid-column:2}section{max-width:1240px;margin:0 auto;paddin
 <label>Cliente<input id="t-cli" placeholder="Opcional" autocomplete="off"></label>
 <div class="tot"><span>Total</span><span class="n" id="t-total"></span></div><button class="b p" id="t-ok" data-a="cobrar" style="min-height:54px;font-size:18px;border-radius:27px">Cobrar</button></div></div>
 </section>
-<section id="v-stock" hidden><div class="fila sep"><h1>Stock</h1><div class="fila"><button class="b" data-a="dlg" data-k="entrada">Entrada de mercadería</button><button class="b p" data-a="dlg" data-k="prod">Nueva prenda</button></div></div>
-<div class="fila"><input id="sq" type="search" placeholder="Buscar por nombre, talle o color" aria-label="Buscar en el stock" style="flex:2 1 220px"><select id="scat" aria-label="Categoría" style="flex:1 1 150px"></select><label class="ck"><input type="checkbox" id="sbajo">Solo para reponer</label></div>
+<section id="v-stock" hidden><div class="fila sep"><h1>Stock</h1><div class="fila"><button class="b" data-a="dlg" data-k="entrada">Entrada de mercadería</button><button class="b" data-a="dlg" data-k="importar">Importar Excel</button><button class="b p" data-a="dlg" data-k="prod">Nueva prenda</button></div></div>
+<div class="fila"><input id="sq" type="search" placeholder="Buscar por código, nombre, talle o color" aria-label="Buscar en el stock" style="flex:2 1 220px"><select id="scat" aria-label="Categoría" style="flex:1 1 150px"></select><label class="ck"><input type="checkbox" id="sbajo">Solo para reponer</label></div>
 <p id="s-res" style="font-weight:700"></p><div class="prods" id="s-prods"></div></section>
 <section id="v-movimientos" hidden><div class="fila sep"><h1>Movimientos</h1><div class="fila"><button class="b" data-a="dlg" data-k="mov" data-t="ingreso">Cargar ingreso</button><button class="b r" data-a="dlg" data-k="mov" data-t="egreso">Cargar egreso</button></div></div>
 <div class="pan" id="c-hoy"></div>
