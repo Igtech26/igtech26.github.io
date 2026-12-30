@@ -1,11 +1,24 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    function habilitada() {
-      return request.auth != null && request.auth.uid in ['UID_DE_LA_DUENA'];
+    function es(correo) {
+      return request.auth != null && request.auth.token.email == correo;
     }
-    match /{coleccion}/{id} {
-      allow read, write: if coleccion in ['prods', 'movs'] && habilitada();
+    function duena() { return es('CORREO_DUENA'); }
+    function soporte() { return es('CORREO_SOPORTE'); }
+
+    // Prendas y stock: la duena y soporte.
+    match /prods/{id} {
+      allow read, write: if duena() || soporte();
+    }
+    // Costos: soporte puede cargarlos al importar, pero no leerlos.
+    match /costos/{id} {
+      allow read, write: if duena();
+      allow create, update: if soporte();
+    }
+    // Ventas, ingresos y egresos: solo la duena.
+    match /movs/{id} {
+      allow read, write: if duena();
     }
   }
 }
